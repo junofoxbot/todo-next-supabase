@@ -1,0 +1,134 @@
+:root {
+  --background: #f5f7fb;
+  --surface: #ffffff;
+  --text: #1b1d24;
+  --muted: #5f6472;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --border: #dbe1ea;
+  --danger: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'IBM Plex Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top right, #d8f4ef 0%, var(--background) 40%);
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 24px;
+  box-shadow: 0 16px 32px rgba(17, 24, 39, 0.06);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.row + .row {
+  margin-top: 12px;
+}
+
+input[type='text'] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--primary-hover);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+button.danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.todo-item + .todo-item {
+  margin-top: 10px;
+}
+
+.todo-title {
+  flex: 1;
+}
+
+.todo-title.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .todo-item {
+    flex-wrap: wrap;
+  }
+}
